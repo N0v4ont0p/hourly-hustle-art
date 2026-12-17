@@ -286,12 +286,6 @@ def family(name):
     vivid = layer(W, H, fuse((FIRE, FLAME), 1.0))
     ash = layer(W, H, fuse((ASH, CINDER), 0.5))
 
-    def accents(ctx):
-        rng = random.Random(77 + W)
-        for a in sp["accents"]:
-            color = ULTRA if a["c"] == "ultra" else PINK
-            stroke(ctx, color, [(x * W, y * H) for x, y in a["pts"]], a["w"], rng)
-    accent = layer(W, H, accents)
 
     Hs, Ws = H * S, W * S
     X = np.arange(Ws, dtype=np.float32)[None, :].repeat(Hs, 0)
@@ -313,36 +307,59 @@ def family(name):
         fz_img = ash * (1 - m) + v * m
         # glowing embers in the fresh ash just behind the edge
         emb = smooth(-16, -2, d) * (1 - smooth(-2, 0, d))
-        # glow: a soft orange halo around the burning edge, under the stroke
-        glow_a = (np.exp(-(d / 5.0) ** 2) * band).astype(np.float32)
-        g = Image.fromarray((glow_a * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(7 * S))
-        ga = np.asarray(g).astype(np.float32)[..., None] / 255.0 * 0.85
-        glow = np.concatenate([ga * np.array([1.0, 0.45, 0.08], np.float32), ga], axis=2)
+        # glow: a wide orange halo around the burning edge, under the stroke, and a hot flash on it
+        glow_a = (np.exp(-(d / 6.0) ** 2) * band).astype(np.float32)
+        g = Image.fromarray((glow_a * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(th * 0.22 * S))
+        ga = np.clip(np.asarray(g).astype(np.float32)[..., None] / 255.0 * 1.25, 0, 0.95)
+        glow = np.concatenate([ga * np.array([1.0, 0.42, 0.06], np.float32), ga], axis=2)
+        r2 = ((X - tip) ** 2 + (Y - cy * S) ** 2) / (th * 0.5 * S) ** 2
+        fa = (np.exp(-r2 * 1.6) * 0.95).astype(np.float32)[..., None]
+        fcol = np.stack([np.ones_like(r2), 0.62 + 0.36 * np.exp(-r2 * 5), 0.18 + 0.7 * np.exp(-r2 * 9)], axis=2).astype(np.float32)
+        flash = np.concatenate([fcol * fa, fa], axis=2)
 
-        # sparks and embers, drawn with cairo at S
+        Tx = tip / S
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, Ws, Hs)
         c = cairo.Context(surf)
         c.set_antialias(cairo.ANTIALIAS_BEST)
-        for _ in range(int(14 + th * 0.55)):
-            y = cy + rng.gauss(0, th * 0.28)
-            x = tip / S + rng.gauss(0, 2.0)
-            ang = math.radians(rng.uniform(-165, -40))
-            ln = rng.uniform(3, 7 + th * 0.18)
-            r0 = (x * S, y * S)
-            r1 = ((x + math.cos(ang) * ln) * S, (y + math.sin(ang) * ln) * S)
-            hot_c = rng.choice([(1.0, 0.95, 0.7), (1.0, 0.78, 0.25), (1.0, 0.55, 0.12)])
-            grad = cairo.LinearGradient(*r0, *r1)
-            grad.add_color_stop_rgba(0, *hot_c, rng.uniform(0.7, 1.0))
+        # smoke: soft pale wisps that rise from the fresh ash and drift back
+        for _ in range(5):
+            x = Tx - rng.uniform(0, th * 0.9)
+            y = cy - th * rng.uniform(0.2, 0.45)
+            c.new_path(); c.move_to(x * S, y * S)
+            c.curve_to((x - th * 0.2) * S, (y - th * 0.2) * S, (x + th * 0.15) * S, (y - th * 0.35) * S, (x - th * rng.uniform(0.2, 0.5)) * S, (y - th * rng.uniform(0.45, 0.65)) * S)
+            c.set_source_rgba(0.85, 0.86, 0.92, rng.uniform(0.07, 0.12)); c.set_line_width(rng.uniform(0.12, 0.22) * th * S); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+        smoke_buf = np.frombuffer(surf.get_data(), np.uint8).reshape(Hs, Ws, 4)[..., [2, 1, 0, 3]].copy()
+        smoke = np.asarray(Image.fromarray(smoke_buf, "RGBA").filter(ImageFilter.GaussianBlur(th * 0.12 * S))).astype(np.float32) / 255.0
+        c.set_operator(cairo.OPERATOR_CLEAR); c.paint(); c.set_operator(cairo.OPERATOR_OVER)
+        # sparks: a shower that arcs out of the tip and falls, hot white to orange
+        for _ in range(int(30 + th * 1.3)):
+            y = cy + rng.gauss(0, th * 0.22)
+            x = Tx + rng.gauss(0, 1.5)
+            ang = math.radians(rng.choice([rng.uniform(-170, -95), rng.uniform(-85, -25), rng.uniform(-150, -40)]))
+            v = rng.uniform(5, 12 + th * 0.55) * (0.5 + rng.random() ** 2)
+            gy = rng.uniform(0.25, 0.6) * v
+            p0 = (x, y)
+            p1 = (x + math.cos(ang) * v * 0.6, y + math.sin(ang) * v * 0.6)
+            p2 = (x + math.cos(ang) * v, y + math.sin(ang) * v + gy)
+            hot_c = rng.choice([(1.0, 0.97, 0.82), (1.0, 0.86, 0.4), (1.0, 0.66, 0.18), (1.0, 0.45, 0.1)])
+            grad = cairo.LinearGradient(p0[0] * S, p0[1] * S, p2[0] * S, p2[1] * S)
+            grad.add_color_stop_rgba(0, *hot_c, rng.uniform(0.85, 1.0))
+            grad.add_color_stop_rgba(0.7, *hot_c, 0.55)
             grad.add_color_stop_rgba(1, *hot_c, 0)
-            c.set_source(grad); c.set_line_width(rng.uniform(0.5, 1.2) * S); c.set_line_cap(cairo.LINE_CAP_ROUND)
-            c.move_to(*r0); c.line_to(*r1); c.stroke()
-        for _ in range(int(10 + th * 0.4)):
-            y = cy + rng.gauss(0, th * 0.45)
-            x = tip / S + rng.uniform(-th * 0.6, th * 0.15)
+            c.new_path(); c.move_to(p0[0] * S, p0[1] * S)
+            c.curve_to(*(q * S for q in p1), *(q * S for q in p1), p2[0] * S, p2[1] * S)
+            c.set_source(grad); c.set_line_width(rng.uniform(0.45, 1.25) * S); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+            if rng.random() < 0.45:   # a bright head where the spark ends
+                c.new_path(); c.arc(p2[0] * S, p2[1] * S, rng.uniform(0.5, 1.1) * S, 0, 2 * math.pi)
+                c.set_source_rgba(*hot_c, 0.9); c.fill()
+        # loose specks of fire drifting around the tip and over the ash
+        for _ in range(int(16 + th * 0.6)):
+            y = cy - abs(rng.gauss(0, th * 0.55)) + th * 0.15
+            x = Tx + rng.uniform(-th * 1.1, th * 0.35)
             if x < -2 or x > W + 2:
                 continue
-            c.new_path(); c.arc(x * S, (y - abs(rng.gauss(0, th * 0.25))) * S, rng.uniform(0.35, 1.1) * S, 0, 2 * math.pi)
-            c.set_source_rgba(*rng.choice([(1.0, 0.9, 0.55), (1.0, 0.6, 0.15), (1.0, 0.35, 0.08)]), rng.uniform(0.6, 1.0)); c.fill()
+            c.new_path(); c.arc(x * S, y * S, rng.uniform(0.35, 1.0) * S, 0, 2 * math.pi)
+            c.set_source_rgba(*rng.choice([(1.0, 0.9, 0.55), (1.0, 0.6, 0.15), (1.0, 0.35, 0.08)]), rng.uniform(0.55, 1.0)); c.fill()
         buf = np.frombuffer(surf.get_data(), np.uint8).reshape(Hs, Ws, 4)
         sparks = buf[..., [2, 1, 0, 3]].astype(np.float32) / 255.0
         # embers: orange specks in the fresh ash
@@ -352,10 +369,11 @@ def family(name):
         embers = np.concatenate([spk * np.array([1.0, 0.55, 0.12], np.float32), spk], axis=2)
 
         img = np.zeros((Hs, Ws, 4), np.float32)
-        img = over(img, accent)
         img = over(img, glow)
+        img = over(img, smoke)
         img = over(img, fz_img)
         img = over(img, embers)
+        img = over(img, flash)
         img = over(img, sparks)
 
         # words
@@ -385,15 +403,13 @@ def family(name):
 
 
 def words(name, sp, h):
-    short, long = LINES[h]
     out = []
     L = sp["label"]
     out.append((L["text"], BOLD, L["pt"], L["x"], L["y"], L["track"], 1.0, "la"))
-    P = sp["punch"]
-    text = short if P.get("short") else long
-    pt, lines = fit_lines(text, BLACK, P["pt"], P["w"], P["lines"])
-    for i, line in enumerate(lines):
-        out.append((line, BLACK, pt, P["x"], P["y"] + i * pt * 0.98, 0, 1.0, "la"))
+    if "tag" in sp:   # 1 fixed line, the same every hour: the fuse says the rest
+        T = sp["tag"]
+        for i, line in enumerate(T["lines"]):
+            out.append((line, BLACK, T["pt"], T["x"], T["y"] + i * T["pt"] * 0.98, 0, 1.0, T.get("anchor", "la")))
     if "marks" in sp:
         M = sp["marks"]
         x0, x1 = sp["fuse"]["x0"], sp["fuse"]["x1"]
@@ -401,13 +417,10 @@ def words(name, sp, h):
             x = x0 + (x1 - x0) * hr / 24
             anchor = "la" if hr == 0 else "ra" if hr == 24 else "ma"
             out.append((lab, BOLD, M["pt"], x, M["y"], 0.6, 0.72, anchor))
-    for key in ("hourLabel", "goneLabel", "weekLabel"):
+    for key in ("weekLabel",):
         if key in sp:
             T = sp[key]
             out.append((T["text"], BOLD, T["pt"], T["x"], T["y"], T["track"], 1.0, "la"))
-    if "gone" in sp:
-        G = sp["gone"]
-        out.append((f"{h * 3600:,}", BLACK, G["pt"], G["x"], G["y"], 0, 1.0, "la"))
     if "week" in sp:
         Wk = sp["week"]
         cw = Wk["w"] / 7

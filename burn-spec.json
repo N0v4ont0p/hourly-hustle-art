@@ -1,348 +1,38 @@
 {
- "small": {
-  "W": 162,
-  "H": 162,
-  "label": {
-   "text": "LEFT TODAY",
-   "pt": 13,
-   "x": 16,
-   "y": 14,
-   "track": 1.4
-  },
-  "day": {
-   "x": 16,
-   "y": 29,
-   "w": 130,
-   "h": 42,
-   "f": 34
-  },
-  "punch": {
-   "short": true,
-   "pt": 17,
-   "x": 16,
-   "y": 76,
-   "w": 130,
-   "lines": 1
-  },
-  "fuse": {
-   "y": 128,
-   "thick": 44,
-   "x0": 16,
-   "x1": 146
-  },
-  "accents": []
- },
- "medium": {
-  "W": 342,
-  "H": 162,
-  "label": {
-   "text": "LEFT TODAY",
-   "pt": 15,
-   "x": 18,
-   "y": 14,
-   "track": 1.6
-  },
-  "day": {
-   "x": 18,
-   "y": 30,
-   "w": 236,
-   "h": 60,
-   "f": 54
-  },
-  "punch": {
-   "pt": 17,
-   "x": 18,
-   "y": 92,
-   "w": 306,
-   "lines": 1
-  },
-  "fuse": {
-   "y": 136,
-   "thick": 40,
-   "x0": 18,
-   "x1": 324
-  },
-  "accents": [
-   {
-    "c": "ultra",
-    "pts": [
-     [
-      0.76,
-      -0.22
-     ],
-     [
-      0.84,
-      0.1
-     ],
-     [
-      0.95,
-      0.3
-     ],
-     [
-      1.2,
-      0.38
-     ]
-    ],
-    "w": 44
-   }
-  ]
- },
- "large": {
-  "W": 342,
-  "H": 358,
-  "label": {
-   "text": "LEFT TODAY",
-   "pt": 17,
-   "x": 20,
-   "y": 18,
-   "track": 1.8
-  },
-  "day": {
-   "x": 20,
-   "y": 38,
-   "w": 302,
-   "h": 86,
-   "f": 72
-  },
-  "punch": {
-   "pt": 26,
-   "x": 20,
-   "y": 128,
-   "w": 302,
-   "lines": 2
-  },
-  "fuse": {
-   "y": 226,
-   "thick": 56,
-   "x0": 20,
-   "x1": 322
-  },
-  "marks": {
-   "pt": 13,
-   "y": 262
-  },
-  "hourLabel": {
-   "text": "THIS HOUR",
-   "pt": 13,
-   "x": 20,
-   "y": 292,
-   "track": 1.2
-  },
-  "hour": {
-   "x": 20,
-   "y": 306,
-   "w": 150,
-   "h": 42,
-   "f": 34
-  },
-  "goneLabel": {
-   "text": "SECONDS GONE TODAY",
-   "pt": 13,
-   "x": 186,
-   "y": 292,
-   "track": 1.2
-  },
-  "gone": {
-   "pt": 34,
-   "x": 186,
-   "y": 305
-  },
-  "accents": [
-   {
-    "c": "ultra",
-    "pts": [
-     [
-      1.2,
-      0.36
-     ],
-     [
-      0.95,
-      0.43
-     ],
-     [
-      0.78,
-      0.48
-     ]
-    ],
-    "w": 40
-   }
-  ]
- },
- "extraLarge": {
-  "W": 342,
-  "H": 554,
-  "label": {
-   "text": "LEFT TODAY",
-   "pt": 20,
-   "x": 22,
-   "y": 22,
-   "track": 2.0
-  },
-  "day": {
-   "x": 22,
-   "y": 46,
-   "w": 298,
-   "h": 96,
-   "f": 76
-  },
-  "punch": {
-   "pt": 30,
-   "x": 22,
-   "y": 146,
-   "w": 298,
-   "lines": 2
-  },
-  "fuse": {
-   "y": 262,
-   "thick": 66,
-   "x0": 22,
-   "x1": 320
-  },
-  "marks": {
-   "pt": 13,
-   "y": 304
-  },
-  "hourLabel": {
-   "text": "THIS HOUR",
-   "pt": 13,
-   "x": 22,
-   "y": 342,
-   "track": 1.2
-  },
-  "hour": {
-   "x": 22,
-   "y": 358,
-   "w": 150,
-   "h": 50,
-   "f": 40
-  },
-  "goneLabel": {
-   "text": "SECONDS GONE TODAY",
-   "pt": 13,
-   "x": 188,
-   "y": 342,
-   "track": 1.2
-  },
-  "gone": {
-   "pt": 40,
-   "x": 188,
-   "y": 356
-  },
-  "weekLabel": {
-   "text": "THIS WEEK",
-   "pt": 13,
-   "x": 22,
-   "y": 432,
-   "track": 1.2
-  },
-  "week": {
-   "x": 22,
-   "y": 452,
-   "w": 298,
-   "pt": 13,
-   "dotsY": 474,
-   "dotsH": 40
-  },
-  "accents": [
-   {
-    "c": "ultra",
-    "pts": [
-     [
-      1.2,
-      0.27
-     ],
-     [
-      0.95,
-      0.31
-     ],
-     [
-      0.78,
-      0.345
-     ]
-    ],
-    "w": 44
-   }
-  ]
- },
- "extraWide": {
-  "W": 742,
-  "H": 358,
-  "label": {
-   "text": "LEFT TODAY",
-   "pt": 17,
-   "x": 20,
-   "y": 18,
-   "track": 1.8
-  },
-  "day": {
-   "x": 20,
-   "y": 38,
-   "w": 335,
-   "h": 86,
-   "f": 72
-  },
-  "punch": {
-   "pt": 26,
-   "x": 20,
-   "y": 128,
-   "w": 335,
-   "lines": 2
-  },
-  "hourLabel": {
-   "text": "THIS HOUR",
-   "pt": 17,
-   "x": 387,
-   "y": 18,
-   "track": 1.8
-  },
-  "hour": {
-   "x": 387,
-   "y": 38,
-   "w": 335,
-   "h": 86,
-   "f": 72
-  },
-  "goneLabel": {
-   "text": "SECONDS GONE TODAY",
-   "pt": 13,
-   "x": 387,
-   "y": 130,
-   "track": 1.2
-  },
-  "gone": {
-   "pt": 34,
-   "x": 387,
-   "y": 145
-  },
-  "fuse": {
-   "y": 248,
-   "thick": 58,
-   "x0": 20,
-   "x1": 722
-  },
-  "marks": {
-   "pt": 13,
-   "y": 286
-  },
-  "accents": [
-   {
-    "c": "ultra",
-    "pts": [
-     [
-      1.15,
-      0.4
-     ],
-     [
-      0.93,
-      0.47
-     ],
-     [
-      0.82,
-      0.52
-     ]
-    ],
-    "w": 40
-   }
-  ]
- }
+ "small": {"W": 162, "H": 162,
+  "label": {"text": "SECONDS LEFT TODAY", "pt": 13, "x": 16, "y": 14, "track": 0.6},
+  "num": {"x": 16, "y": 28, "w": 130, "h": 50, "f": 44},
+  "bar": {"x": 16, "y": 80, "w": 130, "h": 4},
+  "fuse": {"y": 124, "thick": 58, "x0": 16, "x1": 146}},
+ "medium": {"W": 342, "H": 162,
+  "label": {"text": "SECONDS LEFT TODAY", "pt": 15, "x": 18, "y": 14, "track": 1.6},
+  "num": {"x": 18, "y": 28, "w": 200, "h": 72, "f": 66},
+  "bar": {"x": 18, "y": 100, "w": 182, "h": 4},
+  "tag": {"lines": ["EVERY SECOND", "BURNS ONCE."], "pt": 22, "x": 324, "y": 32, "anchor": "ra"},
+  "fuse": {"y": 134, "thick": 50, "x0": 18, "x1": 324}},
+ "large": {"W": 342, "H": 358,
+  "label": {"text": "SECONDS LEFT TODAY", "pt": 17, "x": 20, "y": 20, "track": 1.8},
+  "num": {"x": 20, "y": 40, "w": 302, "h": 104, "f": 96},
+  "bar": {"x": 20, "y": 148, "w": 302, "h": 5},
+  "tag": {"lines": ["EVERY SECOND BURNS ONCE."], "pt": 24, "x": 20, "y": 162},
+  "fuse": {"y": 250, "thick": 92, "x0": 20, "x1": 322},
+  "marks": {"pt": 13, "y": 316}},
+ "extraLarge": {"W": 342, "H": 554,
+  "label": {"text": "SECONDS LEFT TODAY", "pt": 20, "x": 22, "y": 24, "track": 2.0},
+  "num": {"x": 22, "y": 50, "w": 298, "h": 116, "f": 100},
+  "bar": {"x": 22, "y": 170, "w": 298, "h": 6},
+  "tag": {"lines": ["EVERY SECOND", "BURNS ONCE."], "pt": 30, "x": 22, "y": 188},
+  "fuse": {"y": 330, "thick": 120, "x0": 22, "x1": 320},
+  "marks": {"pt": 13, "y": 410},
+  "weekLabel": {"text": "THIS WEEK", "pt": 13, "x": 22, "y": 448, "track": 1.2},
+  "week": {"x": 22, "y": 468, "w": 298, "pt": 13, "dotsY": 488, "dotsH": 40}},
+ "extraWide": {"W": 742, "H": 358,
+  "label": {"text": "SECONDS LEFT TODAY", "pt": 17, "x": 20, "y": 20, "track": 1.8},
+  "num": {"x": 20, "y": 40, "w": 335, "h": 104, "f": 96},
+  "bar": {"x": 20, "y": 148, "w": 300, "h": 5},
+  "weekLabel": {"text": "THIS WEEK", "pt": 17, "x": 387, "y": 20, "track": 1.8},
+  "week": {"x": 387, "y": 44, "w": 335, "pt": 13, "dotsY": 66, "dotsH": 44},
+  "tag": {"lines": ["EVERY SECOND BURNS ONCE."], "pt": 26, "x": 387, "y": 132},
+  "fuse": {"y": 262, "thick": 84, "x0": 20, "x1": 722},
+  "marks": {"pt": 13, "y": 318}}
 }
