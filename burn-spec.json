@@ -1,38 +1,227 @@
 {
- "small": {"W": 162, "H": 162,
-  "label": {"text": "SECONDS LEFT TODAY", "pt": 13, "x": 16, "y": 14, "track": 0.6},
-  "num": {"x": 16, "y": 28, "w": 130, "h": 50, "f": 44},
-  "bar": {"x": 16, "y": 80, "w": 130, "h": 4},
-  "fuse": {"y": 124, "thick": 58, "x0": 16, "x1": 146}},
- "medium": {"W": 342, "H": 162,
-  "label": {"text": "SECONDS LEFT TODAY", "pt": 15, "x": 18, "y": 14, "track": 1.6},
-  "num": {"x": 18, "y": 28, "w": 200, "h": 72, "f": 66},
-  "bar": {"x": 18, "y": 100, "w": 182, "h": 4},
-  "tag": {"lines": ["EVERY SECOND", "BURNS ONCE."], "pt": 22, "x": 324, "y": 32, "anchor": "ra"},
-  "fuse": {"y": 134, "thick": 50, "x0": 18, "x1": 324}},
- "large": {"W": 342, "H": 358,
-  "label": {"text": "SECONDS LEFT TODAY", "pt": 17, "x": 20, "y": 20, "track": 1.8},
-  "num": {"x": 20, "y": 40, "w": 302, "h": 104, "f": 96},
-  "bar": {"x": 20, "y": 148, "w": 302, "h": 5},
-  "tag": {"lines": ["EVERY SECOND BURNS ONCE."], "pt": 24, "x": 20, "y": 162},
-  "fuse": {"y": 250, "thick": 92, "x0": 20, "x1": 322},
-  "marks": {"pt": 13, "y": 316}},
- "extraLarge": {"W": 342, "H": 554,
-  "label": {"text": "SECONDS LEFT TODAY", "pt": 20, "x": 22, "y": 24, "track": 2.0},
-  "num": {"x": 22, "y": 50, "w": 298, "h": 116, "f": 100},
-  "bar": {"x": 22, "y": 170, "w": 298, "h": 6},
-  "tag": {"lines": ["EVERY SECOND", "BURNS ONCE."], "pt": 30, "x": 22, "y": 188},
-  "fuse": {"y": 330, "thick": 120, "x0": 22, "x1": 320},
-  "marks": {"pt": 13, "y": 410},
-  "weekLabel": {"text": "THIS WEEK", "pt": 13, "x": 22, "y": 448, "track": 1.2},
-  "week": {"x": 22, "y": 468, "w": 298, "pt": 13, "dotsY": 488, "dotsH": 40}},
- "extraWide": {"W": 742, "H": 358,
-  "label": {"text": "SECONDS LEFT TODAY", "pt": 17, "x": 20, "y": 20, "track": 1.8},
-  "num": {"x": 20, "y": 40, "w": 335, "h": 104, "f": 96},
-  "bar": {"x": 20, "y": 148, "w": 300, "h": 5},
-  "weekLabel": {"text": "THIS WEEK", "pt": 17, "x": 387, "y": 20, "track": 1.8},
-  "week": {"x": 387, "y": 44, "w": 335, "pt": 13, "dotsY": 66, "dotsH": 44},
-  "tag": {"lines": ["EVERY SECOND BURNS ONCE."], "pt": 26, "x": 387, "y": 132},
-  "fuse": {"y": 262, "thick": 84, "x0": 20, "x1": 722},
-  "marks": {"pt": 13, "y": 318}}
+ "small": {
+  "W": 162,
+  "H": 162,
+  "label": {
+   "text": "SECONDS LEFT TODAY",
+   "pt": 13,
+   "x": 16,
+   "y": 14,
+   "track": 0.6
+  },
+  "num": {
+   "x": 16,
+   "y": 28,
+   "w": 130,
+   "h": 50,
+   "f": 44
+  },
+  "bar": {
+   "x": 16,
+   "y": 80,
+   "w": 130,
+   "h": 4
+  },
+  "fuse": {
+   "y": 124,
+   "thick": 58,
+   "x0": 16,
+   "x1": 146
+  }
+ },
+ "medium": {
+  "W": 342,
+  "H": 162,
+  "label": {
+   "text": "SECONDS LEFT TODAY",
+   "pt": 15,
+   "x": 18,
+   "y": 14,
+   "track": 1.6
+  },
+  "num": {
+   "x": 18,
+   "y": 28,
+   "w": 200,
+   "h": 72,
+   "f": 60
+  },
+  "bar": {
+   "x": 18,
+   "y": 100,
+   "w": 182,
+   "h": 4
+  },
+  "tag": {
+   "lines": [
+    "HUSTLE."
+   ],
+   "pt": 32,
+   "x": 324,
+   "y": 54,
+   "anchor": "ra"
+  },
+  "fuse": {
+   "y": 134,
+   "thick": 50,
+   "x0": 18,
+   "x1": 324
+  }
+ },
+ "large": {
+  "W": 342,
+  "H": 358,
+  "label": {
+   "text": "SECONDS LEFT TODAY",
+   "pt": 17,
+   "x": 20,
+   "y": 20,
+   "track": 1.8
+  },
+  "num": {
+   "x": 20,
+   "y": 40,
+   "w": 302,
+   "h": 104,
+   "f": 96
+  },
+  "bar": {
+   "x": 20,
+   "y": 148,
+   "w": 302,
+   "h": 5
+  },
+  "tag": {
+   "lines": [
+    "HUSTLE."
+   ],
+   "pt": 40,
+   "x": 20,
+   "y": 158
+  },
+  "fuse": {
+   "y": 250,
+   "thick": 92,
+   "x0": 20,
+   "x1": 322
+  },
+  "marks": {
+   "pt": 13,
+   "y": 316
+  }
+ },
+ "extraLarge": {
+  "W": 342,
+  "H": 554,
+  "label": {
+   "text": "SECONDS LEFT TODAY",
+   "pt": 20,
+   "x": 22,
+   "y": 24,
+   "track": 2.0
+  },
+  "num": {
+   "x": 22,
+   "y": 50,
+   "w": 298,
+   "h": 116,
+   "f": 100
+  },
+  "bar": {
+   "x": 22,
+   "y": 170,
+   "w": 298,
+   "h": 6
+  },
+  "tag": {
+   "lines": [
+    "HUSTLE."
+   ],
+   "pt": 60,
+   "x": 22,
+   "y": 186
+  },
+  "fuse": {
+   "y": 330,
+   "thick": 120,
+   "x0": 22,
+   "x1": 320
+  },
+  "marks": {
+   "pt": 13,
+   "y": 410
+  },
+  "weekLabel": {
+   "text": "THIS WEEK",
+   "pt": 13,
+   "x": 22,
+   "y": 448,
+   "track": 1.2
+  },
+  "week": {
+   "x": 22,
+   "y": 468,
+   "w": 298,
+   "pt": 13,
+   "dotsY": 488,
+   "dotsH": 40
+  }
+ },
+ "extraWide": {
+  "W": 742,
+  "H": 358,
+  "label": {
+   "text": "SECONDS LEFT TODAY",
+   "pt": 17,
+   "x": 20,
+   "y": 20,
+   "track": 1.8
+  },
+  "num": {
+   "x": 20,
+   "y": 40,
+   "w": 335,
+   "h": 104,
+   "f": 96
+  },
+  "bar": {
+   "x": 20,
+   "y": 148,
+   "w": 300,
+   "h": 5
+  },
+  "weekLabel": {
+   "text": "THIS WEEK",
+   "pt": 17,
+   "x": 387,
+   "y": 20,
+   "track": 1.8
+  },
+  "week": {
+   "x": 387,
+   "y": 44,
+   "w": 335,
+   "pt": 13,
+   "dotsY": 66,
+   "dotsH": 44
+  },
+  "tag": {
+   "lines": [
+    "HUSTLE."
+   ],
+   "pt": 44,
+   "x": 387,
+   "y": 126
+  },
+  "fuse": {
+   "y": 262,
+   "thick": 84,
+   "x0": 20,
+   "x1": 722
+  },
+  "marks": {
+   "pt": 13,
+   "y": 318
+  }
+ }
 }
