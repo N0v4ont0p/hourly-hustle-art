@@ -3,7 +3,7 @@
   "W": 162,
   "H": 162,
   "label": {
-   "text": "TIME LEFT TODAY",
+   "text": "OPPORTUNITIES LEFT",
    "pt": 13,
    "x": 16,
    "y": 14,
@@ -33,7 +33,7 @@
   "W": 342,
   "H": 162,
   "label": {
-   "text": "TIME LEFT TODAY",
+   "text": "OPPORTUNITIES LEFT",
    "pt": 15,
    "x": 18,
    "y": 14,
@@ -72,7 +72,7 @@
   "W": 342,
   "H": 358,
   "label": {
-   "text": "TIME LEFT TODAY",
+   "text": "OPPORTUNITIES LEFT",
    "pt": 17,
    "x": 20,
    "y": 20,
@@ -114,7 +114,7 @@
   "W": 342,
   "H": 554,
   "label": {
-   "text": "TIME LEFT TODAY",
+   "text": "OPPORTUNITIES LEFT",
    "pt": 20,
    "x": 22,
    "y": 24,
@@ -171,7 +171,7 @@
   "W": 742,
   "H": 358,
   "label": {
-   "text": "TIME LEFT TODAY",
+   "text": "OPPORTUNITIES LEFT",
    "pt": 17,
    "x": 20,
    "y": 20,
