@@ -1,0 +1,167 @@
+{
+ "small": {
+  "W": 162,
+  "H": 162,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 10,
+   "x": 16,
+   "base": 24,
+   "trackEm": 0.14
+  },
+  "num": {
+   "x": 14,
+   "y": 20.3,
+   "w": 132,
+   "h": 60,
+   "f": 46
+  },
+  "fuse": {
+   "y": 118,
+   "thick": 60,
+   "x0": 16,
+   "x1": 146,
+   "flame": 0.733
+  }
+ },
+ "medium": {
+  "W": 342,
+  "H": 162,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 12,
+   "x": 18,
+   "base": 27,
+   "trackEm": 0.14
+  },
+  "num": {
+   "x": 16,
+   "y": 24.8,
+   "w": 176,
+   "h": 60,
+   "f": 50
+  },
+  "tag": {
+   "text": "HUSTLE.",
+   "pt": 42,
+   "x": 324,
+   "base": 72.5,
+   "anchor": "rs"
+  },
+  "fuse": {
+   "y": 122,
+   "thick": 50,
+   "x0": 18,
+   "x1": 324,
+   "flame": 0.84
+  }
+ },
+ "large": {
+  "W": 342,
+  "H": 358,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 18,
+   "x": 20,
+   "base": 38,
+   "trackEm": 0.14
+  },
+  "num": {
+   "x": 18,
+   "y": 29.2,
+   "w": 306,
+   "h": 104,
+   "f": 88
+  },
+  "tag": {
+   "text": "HUSTLE.",
+   "match": true,
+   "x": 20,
+   "base": 175,
+   "anchor": "ls"
+  },
+  "fuse": {
+   "y": 248,
+   "thick": 100,
+   "x0": 20,
+   "x1": 322,
+   "flame": 1.23
+  },
+  "marks": {
+   "pt": 12,
+   "base": 326
+  }
+ },
+ "extraLarge": {
+  "W": 342,
+  "H": 554,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 20,
+   "x": 22,
+   "base": 46,
+   "trackEm": 0.14
+  },
+  "num": {
+   "x": 20,
+   "y": 34.9,
+   "w": 302,
+   "h": 124,
+   "f": 104
+  },
+  "tag": {
+   "text": "HUSTLE.",
+   "match": true,
+   "x": 22,
+   "base": 203,
+   "anchor": "ls"
+  },
+  "fuse": {
+   "y": 382,
+   "thick": 150,
+   "x0": 22,
+   "x1": 320,
+   "flame": 1.547
+  },
+  "marks": {
+   "pt": 13,
+   "base": 500
+  }
+ },
+ "extraWide": {
+  "W": 742,
+  "H": 358,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 18,
+   "x": 20,
+   "base": 38,
+   "trackEm": 0.14
+  },
+  "num": {
+   "x": 18,
+   "y": 29.2,
+   "w": 330,
+   "h": 104,
+   "f": 88
+  },
+  "tag": {
+   "text": "HUSTLE.",
+   "pt": 90,
+   "x": 722,
+   "base": 113,
+   "anchor": "rs"
+  },
+  "fuse": {
+   "y": 244,
+   "thick": 104,
+   "x0": 20,
+   "x1": 722,
+   "flame": 1.115
+  },
+  "marks": {
+   "pt": 12,
+   "base": 326
+  }
+ }
+}
