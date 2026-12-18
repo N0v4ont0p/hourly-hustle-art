@@ -1,0 +1,149 @@
+{
+ "small": {
+  "W": 162,
+  "H": 162,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 8,
+   "base": 17.5,
+   "trackEm": 0.2
+  },
+  "num": {
+   "x": 11,
+   "y": 8.4,
+   "w": 140,
+   "h": 60,
+   "f": 42
+  },
+  "tag": {
+   "base": 82.6
+  },
+  "fuse": {
+   "y": 125,
+   "thick": 48,
+   "x0": 16,
+   "x1": 146,
+   "flame": 0.766
+  }
+ },
+ "medium": {
+  "W": 342,
+  "H": 162,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 9,
+   "base": 17.5,
+   "trackEm": 0.2
+  },
+  "num": {
+   "x": 21,
+   "y": 10.3,
+   "w": 300,
+   "h": 60,
+   "f": 46
+  },
+  "tag": {
+   "base": 88.8
+  },
+  "fuse": {
+   "y": 133,
+   "thick": 40,
+   "x0": 18,
+   "x1": 324,
+   "flame": 0.966
+  }
+ },
+ "large": {
+  "W": 342,
+  "H": 358,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 13,
+   "base": 34,
+   "trackEm": 0.2
+  },
+  "num": {
+   "x": 18,
+   "y": 25.2,
+   "w": 306,
+   "h": 104,
+   "f": 88
+  },
+  "tag": {
+   "base": 156.7
+  },
+  "fuse": {
+   "y": 248,
+   "thick": 96,
+   "x0": 20,
+   "x1": 322,
+   "flame": 0.85
+  },
+  "marks": {
+   "pt": 12,
+   "base": 328
+  }
+ },
+ "extraLarge": {
+  "W": 342,
+  "H": 554,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 15,
+   "base": 40,
+   "trackEm": 0.2
+  },
+  "num": {
+   "x": 20,
+   "y": 26.9,
+   "w": 302,
+   "h": 124,
+   "f": 104
+  },
+  "tag": {
+   "base": 181.7
+  },
+  "fuse": {
+   "y": 345,
+   "thick": 170,
+   "x0": 22,
+   "x1": 320,
+   "flame": 0.894
+  },
+  "marks": {
+   "pt": 12,
+   "base": 466
+  }
+ },
+ "extraWide": {
+  "W": 742,
+  "H": 358,
+  "label": {
+   "text": "OPPORTUNITIES LEFT",
+   "pt": 14,
+   "base": 37,
+   "trackEm": 0.2
+  },
+  "num": {
+   "x": 121,
+   "y": 29.7,
+   "w": 500,
+   "h": 104,
+   "f": 92
+  },
+  "tag": {
+   "base": 165.4
+  },
+  "fuse": {
+   "y": 252,
+   "thick": 92,
+   "x0": 20,
+   "x1": 722,
+   "flame": 0.837
+  },
+  "marks": {
+   "pt": 12,
+   "base": 326
+  }
+ }
+}
