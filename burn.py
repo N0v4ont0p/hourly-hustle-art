@@ -405,7 +405,14 @@ def family(name):
 def words(name, sp, h):
     out = []
     L = sp["label"]
-    out.append((L["text"], BOLD, L["pt"], L["x"], L["y"], L["track"], 1.0, "la"))
+    if "span" in L:   # heavy capitals, sized so the whole phrase spans the given width exactly
+        f100 = font(BLACK, 100)
+        w100 = sum(f100.getlength(c) for c in L["text"]) / S
+        n = len(L["text"])
+        pt = L["span"] / (w100 / 100 + L["trackEm"] * (n - 1))
+        out.append((L["text"], BLACK, pt, L["x"], L["y"], L["trackEm"] * pt, 1.0, "la"))
+    else:
+        out.append((L["text"], BOLD, L["pt"], L["x"], L["y"], L["track"], 1.0, "la"))
     if "tag" in sp:   # 1 fixed line, the same every hour: the fuse says the rest
         T = sp["tag"]
         for i, line in enumerate(T["lines"]):
@@ -417,10 +424,10 @@ def words(name, sp, h):
             x = x0 + (x1 - x0) * hr / 24
             anchor = "la" if hr == 0 else "ra" if hr == 24 else "ma"
             out.append((lab, BOLD, M["pt"], x, M["y"], 0.6, 0.72, anchor))
-    for key in ("weekLabel",):
+    for key in ("hourLabel", "weekLabel"):
         if key in sp:
             T = sp[key]
-            out.append((T["text"], BOLD, T["pt"], T["x"], T["y"], T["track"], 1.0, "la"))
+            out.append((T["text"], BOLD, T["pt"], T["x"], T["y"], T["track"], 1.0, T.get("anchor", "la")))
     if "week" in sp:
         Wk = sp["week"]
         cw = Wk["w"] / 7
