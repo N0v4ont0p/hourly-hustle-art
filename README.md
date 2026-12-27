@@ -7,3 +7,7 @@ The strokes are painted in code by `paint.py` (no AI image tools): thin washes o
 The widget loads these files as full-color pictures, so the paint keeps its color on a Clear or Tinted Liquid Glass Home Screen. Everything else in the widget (the quotes and the text) works offline.
 
 To repaint: `python3 paint.py .` (needs `cairocffi` and `Pillow`).
+
+## The Pack (folder `pack`)
+
+Eight painted scenes for the widget "The Pack", one for every three hours of the day, each in four widget sizes (`small-0.png` to `extraLarge-7.png`). Painted in code by the files in `pack/code` (bristle painter in C, scenes in Python); the words are a clean white layer on top.
