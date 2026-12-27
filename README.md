@@ -14,4 +14,4 @@ Eight painted scenes for the widget "The Pack", one for every three hours of the
 
 ## Murals (folder `murals`)
 
-Two painted scenes, each in four widget sizes (`small-0.png` to `extraLarge-1.png`), painted in code by the files in `murals/code`.
+An impressionist crosswalk at evening in four widget sizes (`crosswalk-small.png` to `crosswalk-extraLarge.png`), painted in code by `murals/code/impression.py`. The files `*-0.png` and `*-1.png` are copies for an older version of the widget.
