@@ -14,4 +14,4 @@ Eight painted scenes for the widget "The Pack", one for every three hours of the
 
 ## Murals (folder `murals`)
 
-An impressionist crosswalk on a cloudy afternoon in four widget sizes (`cloudy-small.png` to `cloudy-extraLarge.png`), painted in code by `murals/code/cloudy.py`. The other pictures are copies for older versions of the widget.
+An impressionist crosswalk on a cloudy afternoon in four widget sizes (`road-small.png` to `road-extraLarge.png`), painted in code by `murals/code/road.py`. The other pictures are copies for older versions of the widget.
