@@ -11,3 +11,7 @@ To repaint: `python3 paint.py .` (needs `cairocffi` and `Pillow`).
 ## The Pack (folder `pack`)
 
 Eight painted scenes for the widget "The Pack", one for every three hours of the day, each in four widget sizes (`small-0.png` to `extraLarge-7.png`). Painted in code by the files in `pack/code` (bristle painter in C, scenes in Python); the words are a clean white layer on top.
+
+## Murals (folder `murals`)
+
+Two painted scenes, each in four widget sizes (`small-0.png` to `extraLarge-1.png`), painted in code by the files in `murals/code`.
