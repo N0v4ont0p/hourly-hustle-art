@@ -1,4 +1,4 @@
-# Two murals, painted by code.
+# Two memories, painted: someone walking ahead of you over a crosswalk, and someone in a gray jumpsuit. No words, no faces.
 import sys, os; sys.path.insert(0,"/home/claude/pack"); sys.path.insert(0,"/home/claude/memory")
 from mural import *; import mural
 from look3d import body, ALB
